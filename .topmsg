@@ -16,9 +16,10 @@ Protect declarations against the macro expansion.
 (__mach_host_self, mach_host_self): New macros.
 * sysdeps/mach/hurd/dl-sysdep.c (_dl_sysdep_start_cleanup):
 Release reference.
----
- mach/mach/mach_traps.h        | 7 ++++---
- mach/mach_init.c              | 2 ++
- mach/mach_init.h              | 5 +++++
- sysdeps/mach/hurd/dl-sysdep.c | 1 +
- 4 files changed, 12 insertions(+), 3 deletions(-)
+
+c77dd7eb9b7f7cf87fdb1c0f6f1922d8735412eb
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+
+Add missing __mach_host_self_ symbol in Versions
+
+* mach/Versions (__mach_host_self_): Add symbol.
