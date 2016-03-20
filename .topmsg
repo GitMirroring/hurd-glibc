@@ -10,4 +10,15 @@ Date:   Wed Mar 16 13:57:57 2016 +0100
             * /rt/aio_sigqueue.c (__aio_sigqueue): Add missing attribute_hidden
             internal_function qualifiers.
 
+commit d2129ad4570455d418b3ca34eeffd0505df088ea
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Mar 20 17:56:47 2016 +0100
 
+    hurd: Do not hide rtld symbols which need to be preempted
+    
+            * sysdeps/generic/dl-fcntl.h: New file, adds attribute_hidden to __open
+            and __fcntl.
+            * sysdeps/mach/hurd/dl-fcntl.h: New file, adds attribute_hidden to
+            __fcntl only.
+            * include/fcntl.h [IS_IN (rtld)]: Include <dl-fcntl.h> instead of
+            adding attribute_hidden to __open and __fcntl.
