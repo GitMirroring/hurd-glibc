@@ -153,9 +153,13 @@ _hurd_select (int nfds,
 	    if (fd < _hurd_dtablesize)
 	      {
 		d[i].cell = _hurd_dtable[fd];
-		d[i].io_port = _hurd_port_get (&d[i].cell->port, &d[i].ulink);
-		if (d[i].io_port != MACH_PORT_NULL)
-		  continue;
+		if (d[i].cell != NULL)
+		  {
+		    d[i].io_port = _hurd_port_get (&d[i].cell->port,
+						   &d[i].ulink);
+		    if (d[i].io_port != MACH_PORT_NULL)
+		      continue;
+		  }
 	      }
 
 	    /* Bogus descriptor, make it EBADF already.  */
@@ -226,9 +230,12 @@ _hurd_select (int nfds,
 	      if (i < _hurd_dtablesize)
 		{
 		  d[i].cell = _hurd_dtable[i];
-		  d[i].io_port = _hurd_port_get (&d[i].cell->port, &d[i].ulink);
+		  if (d[i].cell != NULL)
+		    d[i].io_port = _hurd_port_get (&d[i].cell->port,
+						   &d[i].ulink);
 		}
-	      if (i >= _hurd_dtablesize || d[i].io_port == MACH_PORT_NULL)
+	      if (i >= _hurd_dtablesize || d[i].cell == NULL ||
+		  d[i].io_port == MACH_PORT_NULL)
 		{
 		  /* If one descriptor is bogus, we fail completely.  */
 		  while (i-- > 0)
