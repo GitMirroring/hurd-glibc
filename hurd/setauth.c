@@ -108,6 +108,7 @@ _hurd_setauth (auth_t new)
   __mutex_unlock (&reauth_lock);
 
   HURD_CRITICAL_END;
+  /* FIXME: handle EINTR! */
 
   return 0;
 }

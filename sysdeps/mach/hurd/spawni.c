@@ -365,6 +365,7 @@ __spawni (pid_t *pid, const char *file,
 
   /* Safe to let signals happen now.  */
   _hurd_critical_section_unlock (ss);
+  /* FIXME: handle EINTR */
 
   /* Execute the file actions.  */
   if (file_actions != NULL)

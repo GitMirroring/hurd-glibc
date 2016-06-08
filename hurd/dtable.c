@@ -235,6 +235,7 @@ ctty_new_pgrp (void)
 
   __mutex_unlock (&_hurd_dtable_lock);
   HURD_CRITICAL_END;
+  /* TODO: handle EINTR! */
 
   (void) &ctty_new_pgrp;	/* Avoid "defined but not used" warning.  */
 }
@@ -297,6 +298,7 @@ reauth_dtable (void)
 
   __mutex_unlock (&_hurd_dtable_lock);
   HURD_CRITICAL_END;
+  /* TODO: handle EINTR! */
 
   (void) &reauth_dtable;	/* Avoid "defined but not used" warning.  */
 }

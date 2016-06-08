@@ -211,6 +211,7 @@ install_ctty (mach_port_t cttyid)
   __mutex_lock (&_hurd_dtable_lock);
   _hurd_locked_install_cttyid (cttyid);
   HURD_CRITICAL_END;
+  /* TODO: handle EINTR! */
 }
 
 

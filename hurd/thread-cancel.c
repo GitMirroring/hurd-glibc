@@ -79,6 +79,7 @@ hurd_thread_cancel (thread_t thread)
     }
 
   _hurd_critical_section_unlock (ss);
+  /* FIXME: handle EINTR */
   return err;
 }
 
