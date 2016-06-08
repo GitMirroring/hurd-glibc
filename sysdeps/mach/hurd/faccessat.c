@@ -161,6 +161,7 @@ __faccessat (fd, file, type, at_flags)
       __mutex_unlock (&_hurd_id.lock);
 
       HURD_CRITICAL_END;
+      /* FIXME: handle EINTR! */
 
       if (rcrdir != MACH_PORT_NULL)
 	__mach_port_deallocate (__mach_task_self (), rcrdir);

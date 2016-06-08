@@ -394,6 +394,7 @@ _hurd_exec (task_t task, file_t file,
 
   /* Safe to let signals happen now.  */
   _hurd_critical_section_unlock (ss);
+  /* FIXME: handle EINTR */
 
  outargs:
   free (args);

@@ -56,6 +56,7 @@ seteuid (uid)
     }
   __mutex_unlock (&_hurd_id.lock);
   HURD_CRITICAL_END;
+  /* FIXME: handle EINTR! */
 
   if (err)
     return __hurd_fail (err);

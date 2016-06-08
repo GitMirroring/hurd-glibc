@@ -168,6 +168,7 @@ _hurd_select (int nfds,
 
 	    /* And set timeout to 0.  */
 	    {
+	      /* TODO:move now to avoid gettimeofday in the middle of critical section */
 	      struct timeval now;
 	      err = __gettimeofday(&now, NULL);
 	      if (err)
