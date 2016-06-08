@@ -79,3 +79,4 @@ cvs/task_notify
 cvs/hurd_raise_signal
 cvs/hidden
 t/faccessat
+t/eintr
