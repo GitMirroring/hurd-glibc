@@ -2,3 +2,4 @@ baseline
 t/io_select_timeout
 t/faccessat
 t/sendmsg-SCM_CREDS
+t/poll_errors_fixes
