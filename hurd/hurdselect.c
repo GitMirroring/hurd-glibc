@@ -120,6 +120,7 @@ _hurd_select (int nfds,
 
   if (pollfds)
     {
+      int error = 0;
       /* Collect interesting descriptors from the user's `pollfd' array.
 	 We do a first pass that reads the user's array before taking
 	 any locks.  The second pass then only touches our own stack,
@@ -165,29 +166,36 @@ _hurd_select (int nfds,
 	    /* Bogus descriptor, make it EBADF already.  */
 	    d[i].error = EBADF;
 	    d[i].type = SELECT_ERROR;
-
-	    /* And set timeout to 0.  */
-	    {
-	      struct timeval now;
-	      err = __gettimeofday(&now, NULL);
-	      if (err)
-		{
-		  err = errno;
-		  while (i-- > 0)
-		    if (d[i].type & ~SELECT_ERROR != 0)
-		      _hurd_port_free (&d[i].cell->port, &d[i].ulink,
-				       d[i].io_port);
-		  errno = err;
-		  return -1;
-		}
-	      ts.tv_sec = now.tv_sec;
-	      ts.tv_nsec = now.tv_usec * 1000;
-	      reply_msgid = IO_SELECT_TIMEOUT_REPLY_MSGID;
-	    }
+	    error = 1;
 	  }
 
       __mutex_unlock (&_hurd_dtable_lock);
       HURD_CRITICAL_END;
+
+      if (error)
+	{
+	  /* Set timeout to 0.  */
+	  struct timeval now;
+	  err = __gettimeofday(&now, NULL);
+	  if (err)
+	    {
+	      /* Really bad luck.  */
+	      err = errno;
+	      HURD_CRITICAL_BEGIN;
+	      __mutex_lock (&_hurd_dtable_lock);
+	      while (i-- > 0)
+		if (d[i].type & ~SELECT_ERROR != 0)
+		  _hurd_port_free (&d[i].cell->port, &d[i].ulink,
+				   d[i].io_port);
+	      __mutex_unlock (&_hurd_dtable_lock);
+	      HURD_CRITICAL_END;
+	      errno = err;
+	      return -1;
+	    }
+	  ts.tv_sec = now.tv_sec;
+	  ts.tv_nsec = now.tv_usec * 1000;
+	  reply_msgid = IO_SELECT_TIMEOUT_REPLY_MSGID;
+	}
 
       lastfd = i - 1;
       firstfd = i == 0 ? lastfd : 0;
