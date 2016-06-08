@@ -727,6 +727,7 @@ __fork (void)
   }
 
   _hurd_critical_section_unlock (ss);
+  /* FIXME: handle EINTR */
 
   if (!err)
     {

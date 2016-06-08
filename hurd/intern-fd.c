@@ -37,6 +37,7 @@ _hurd_intern_fd (io_t port, int flags, int dealloc)
       __spin_unlock (&d->port.lock);
     }
   HURD_CRITICAL_END;
+  /* FIXME: handle EINTR! */
 
   if (d == NULL)
     {

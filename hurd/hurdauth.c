@@ -223,6 +223,7 @@ _S_msg_del_auth (mach_port_t me,
     }
   __mutex_unlock (&_hurd_id.lock);
   HURD_CRITICAL_END;
+  /* TODO: handle EINTR */
 
   if (err)
     return err;

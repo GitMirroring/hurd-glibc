@@ -65,6 +65,7 @@ __setsid (void)
     }
 
   HURD_CRITICAL_END;
+  /* FIXME: handle EINTR! */
 
   return err ? __hurd_fail (err) : _hurd_pgrp;
 }
