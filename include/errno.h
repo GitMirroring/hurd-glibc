@@ -28,7 +28,7 @@ extern int rtld_errno attribute_hidden;
 
 #  if !(defined __GNU__ && IS_IN(rtld))
 #   undef  errno
-#   ifndef NOT_IN_libc
+#   if IS_IN (libc)
 #    define errno __libc_errno
 #   else
 #    define errno errno		/* For #ifndef errno tests.  */

@@ -122,79 +122,18 @@ _hurd_tls_init (tcbhead_t *tcb)
 
   /* Get the first available selector.  */
   int sel = -1;
-  error_t err = __i386_set_gdt (tcb->self, &sel, desc);
+  kern_error_t err = __i386_set_gdt (tcb->self, &sel, desc);
   if (err == MIG_BAD_ID)
     {
-<<<<<<< HEAD
-      /* This field is used by TLS accesses to get our "thread pointer"
-	 from the TLS point of view.  */
-      tcb->tcb = tcb;
-
-      /* Get the first available selector.  */
-      int sel = -1;
-      kern_return_t err = __i386_set_gdt (self, &sel, desc);
-      if (err == MIG_BAD_ID)
-	{
-	  /* Old kernel, use a per-thread LDT.  */
-	  sel = 0x27;
-	  err = __i386_set_ldt (self, sel, &desc, 1);
-	  assert_perror (err);
-	  if (err)
-	    {
-	      msg = "i386_set_ldt failed";
-	      goto out;
-	    }
-	}
-      else if (err)
-	{
-	  assert_perror (err); /* Separate from above with different line #. */
-	  msg = "i386_set_gdt failed";
-	  goto out;
-	}
-
-      /* Now install the new selector.  */
-      asm volatile ("mov %w0, %%gs" :: "q" (sel));
-=======
       /* Old kernel, use a per-thread LDT.  */
       sel = 0x27;
       err = __i386_set_ldt (tcb->self, sel, &desc, 1);
       assert_perror (err);
       if (err)
 	return "i386_set_ldt failed";
->>>>>>> baseline
     }
   else if (err)
     {
-<<<<<<< HEAD
-      /* Fetch the selector set by the first call.  */
-      int sel;
-      asm ("mov %%gs, %w0" : "=q" (sel) : "0" (0));
-      if (__glibc_unlikely (__i386_selector_is_ldt(sel)))
-	{
-	  kern_return_t err = __i386_set_ldt (self, sel, &desc, 1);
-	  assert_perror (err);
-	  if (err)
-	    {
-	      msg = "i386_set_ldt failed";
-	      goto out;
-	    }
-	}
-      else
-	{
-	  kern_return_t err = __i386_set_gdt (self, &sel, desc);
-	  assert_perror (err);
-	  if (err)
-	    {
-	      msg = "i386_set_gdt failed";
-	      goto out;
-	    }
-	}
-    }
-
-out:
-  __mach_port_deallocate (__mach_task_self (), self);
-  return msg;
-=======
       assert_perror (err); /* Separate from above with different line #. */
       return "i386_set_gdt failed";
     }
@@ -203,7 +142,6 @@ out:
   asm volatile ("mov %w0, %%gs" :: "q" (sel));
 
   return 0;
->>>>>>> baseline
 }
 
 /* Code to initially initialize the thread pointer.  This might need
