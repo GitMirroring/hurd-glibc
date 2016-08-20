@@ -13,7 +13,6 @@ escape_char  /
 % Revision: 3.0
 % Date: 2005-04-06
 % Users: general
-% Repertoiremap:
 % Charset: UTF-8
 % Distribution and use is free, also
 % for commercial purposes.
@@ -42,7 +41,7 @@ category  "fa_IR:2005";LC_PAPER
 category  "fa_IR:2005";LC_NAME
 category  "fa_IR:2005";LC_ADDRESS
 category  "fa_IR:2005";LC_TELEPHONE
-
+category  "fa_IR:2005";LC_MEASUREMENT
 END LC_IDENTIFICATION
 
 LC_CTYPE
@@ -488,5 +487,6 @@ int_prefix     "<U0039><U0038>"
 END LC_TELEPHONE
 
 LC_MEASUREMENT
-measurement    1
+% metric
+measurement 1
 END LC_MEASUREMENT
