@@ -1,16 +1,8 @@
-Subject: Baseline for our topic branches.
+commit e42ce0f45ebf20b4c6f89da605cd62b1cd60a9df
+Author: Flavio Cruz <flaviocruz@gmail.com>
+Date:   Wed Jan 13 00:48:30 2016 +0100
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix O_DIRECTORY lookup on trivial translators
+    
+    * hurd/lookup-retry.c (__hurd_file_name_lookup_retry): Do not remove
+    leading slash when `file_name' is "/".
