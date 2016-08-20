@@ -154,10 +154,7 @@ __if_nameindex (void)
   return idx;
 }
 weak_alias (__if_nameindex, if_nameindex)
-<<<<<<< HEAD
 libc_hidden_weak (if_nameindex)
-=======
->>>>>>> refs/top-bases/cvs/hidden
 
 /* Store the name of the interface corresponding to index IFINDEX in
    IFNAME (which has space for at least IFNAMSIZ characters).  Return
