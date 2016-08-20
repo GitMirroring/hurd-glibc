@@ -1,16 +1,10 @@
-Subject: Baseline for our topic branches.
+commit 0cdc5e930a95ca2ec3f2fd9327da93a2fbaf8e97
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Apr 10 23:58:43 2016 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix crash on getauxval call without HAVE_AUX_VECTOR
+    
+    	* sysdeps/generic/ldsodefs.h (struct rtld_global_ro)
+    	[!HAVE_AUX_VECTOR]: Do not define _dl_auxv field.
+    	* misc/getauxval.c (__getauxval) [!HAVE_AUX_VECTOR]: Do not go through
+    	GLRO(dl_auxv) list.
