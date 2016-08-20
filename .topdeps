@@ -92,3 +92,4 @@ cvs/i686-link
 cvs/libpthread.so
 cvs/O_DIRECTORY
 cvs/raise-longjump
+cvs/cache-mach_host_self
