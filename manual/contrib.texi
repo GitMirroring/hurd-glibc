@@ -55,6 +55,9 @@ committee.
 Thomas Bushnell for his contributions to Hurd.
 
 @item
+Wilco Dijkstra for various fixes.
+
+@item
 Liubov Dmitrieva for optimzed string and math functions on x86-64 and
 x86.
 
@@ -80,6 +83,10 @@ and the floating-point reading function used by @code{scanf},
 and wide-character support functions (@file{wctype.h}, @file{wchar.h}, etc.).
 @item versioning of objects on the symbol level
 @end itemize
+
+@item
+Richard Earnshaw for continued support and fixes to the various ARM
+machine files.
 
 @item
 Paul Eggert for the @code{mktime} function and for his direction as
@@ -183,6 +190,9 @@ code.
 Chris Leonard for various fixes and enhancements to localedata.
 
 @item
+Stefan Liebler for various fixes.
+
+@item
 Hongjiu Lu for providing the support for a Linux 32-bit runtime
 environment under x86-64 (x32), for porting to Linux on IA64, for
 improved string functions, a framework for testing IFUNC
@@ -274,6 +284,9 @@ framework for performance benchmarking of functions.
 Tom Quinn for contributing the startup code to support SunOS shared
 libraries and the port to SGI machines running Irix 4
 (@code{mips-sgi-irix4}).
+
+@item
+Torvald Riegel for the implementation of a new semaphore algorithm.
 
 @item
 Pravin Satpute for writing sorting rules for some Indian languages.
