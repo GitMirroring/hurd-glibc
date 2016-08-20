@@ -1,5 +1,5 @@
 /* Definitions for thread-local data handling.  Hurd/i386 version.
-   Copyright (C) 2003-2014 Free Software Foundation, Inc.
+   Copyright (C) 2003-2015 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -64,6 +64,7 @@ typedef struct
 /* The TCB can have any size and the memory following the address the
    thread pointer points to is unspecified.  Allocate the TCB there.  */
 #define TLS_TCB_AT_TP	1
+#define TLS_DTV_AT_TP	0
 
 #ifndef __ASSEMBLER__
 
@@ -106,80 +107,51 @@ typedef struct
      ds == gs; })
 
 static inline const char * __attribute__ ((unused))
-_hurd_tls_init (tcbhead_t *tcb, int secondcall)
+_hurd_tls_init (tcbhead_t *tcb)
 {
   HURD_TLS_DESC_DECL (desc, tcb);
   thread_t self = __mach_thread_self ();
   const char *msg = NULL;
 
-  if (!secondcall)
-    {
-      /* This field is used by TLS accesses to get our "thread pointer"
-	 from the TLS point of view.  */
-      tcb->tcb = tcb;
+  /* This field is used by TLS accesses to get our "thread pointer"
+     from the TLS point of view.  */
+  tcb->tcb = tcb;
 
-      /* Get the first available selector.  */
-      int sel = -1;
-      kern_return_t err = __i386_set_gdt (self, &sel, desc);
-      if (err == MIG_BAD_ID)
-	{
-	  /* Old kernel, use a per-thread LDT.  */
-	  sel = 0x27;
-	  err = __i386_set_ldt (self, sel, &desc, 1);
-	  assert_perror (err);
-	  if (err)
-	    {
-	      msg = "i386_set_ldt failed";
-	      goto out;
-	    }
-	}
-      else if (err)
-	{
-	  assert_perror (err); /* Separate from above with different line #. */
-	  msg = "i386_set_gdt failed";
-	  goto out;
-	}
-
-      /* Now install the new selector.  */
-      asm volatile ("mov %w0, %%gs" :: "q" (sel));
-    }
-  else
+  /* Get the first available selector.  */
+  int sel = -1;
+  kern_error_t err = __i386_set_gdt (tcb->self, &sel, desc);
+  if (err == MIG_BAD_ID)
     {
-      /* Fetch the selector set by the first call.  */
-      int sel;
-      asm ("mov %%gs, %w0" : "=q" (sel) : "0" (0));
-      if (__glibc_unlikely (__i386_selector_is_ldt(sel)))
-	{
-	  kern_return_t err = __i386_set_ldt (self, sel, &desc, 1);
-	  assert_perror (err);
-	  if (err)
-	    {
-	      msg = "i386_set_ldt failed";
-	      goto out;
-	    }
-	}
-      else
-	{
-	  kern_return_t err = __i386_set_gdt (self, &sel, desc);
-	  assert_perror (err);
-	  if (err)
-	    {
-	      msg = "i386_set_gdt failed";
-	      goto out;
-	    }
-	}
+      /* Old kernel, use a per-thread LDT.  */
+      sel = 0x27;
+      err = __i386_set_ldt (self, sel, &desc, 1);
+      assert_perror (err);
+      if (err)
+      {
+	msg = "i386_set_ldt failed";
+	goto out;
+      }
     }
+  else if (err)
+    {
+      assert_perror (err); /* Separate from above with different line #. */
+      msg = "i386_set_gdt failed";
+      goto out;
+    }
+
+  /* Now install the new selector.  */
+  asm volatile ("mov %w0, %%gs" :: "q" (sel));
 
 out:
   __mach_port_deallocate (__mach_task_self (), self);
-  return msg;
+  return 0;
 }
 
 /* Code to initially initialize the thread pointer.  This might need
    special attention since 'errno' is not yet available and if the
    operation can cause a failure 'errno' must not be touched.  */
-# define TLS_INIT_TP(descr, secondcall) \
-    _hurd_tls_init ((tcbhead_t *) (descr), (secondcall))
+# define TLS_INIT_TP(descr) \
+    _hurd_tls_init ((tcbhead_t *) (descr))
 
 /* Return the TCB address of the current thread.  */
 # define THREAD_SELF							      \
