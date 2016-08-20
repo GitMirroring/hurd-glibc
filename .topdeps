@@ -90,3 +90,4 @@ cvs/auxv
 cvs/gprof-tick
 cvs/i686-link
 cvs/libpthread.so
+cvs/O_DIRECTORY
