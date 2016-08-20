@@ -1,16 +1,7 @@
-Subject: Baseline for our topic branches.
+commit c775104ac6c36d010570811c1e038ac92094e5e5
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Mar 20 19:50:58 2016 +0100
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix mach-syscalls.mk build
+    
+    	* mach/Makefile ($(objpfx)mach-syscalls.mk): Depend on libc-modules.h.
