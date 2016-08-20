@@ -88,3 +88,4 @@ cvs/csu_crt0
 cvs/s_scalbn
 cvs/auxv
 cvs/gprof-tick
+cvs/i686-link
