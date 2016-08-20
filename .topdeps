@@ -89,3 +89,4 @@ cvs/s_scalbn
 cvs/auxv
 cvs/gprof-tick
 cvs/i686-link
+cvs/libpthread.so
