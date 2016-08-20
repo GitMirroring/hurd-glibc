@@ -1,16 +1,27 @@
-Subject: Baseline for our topic branches.
+commit 7f9346e11e160d0157786c1e3761453c7e0f99c4
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Sep 6 21:07:00 2015 +0200
 
----
+    Fix rules generating headers in hurd/ and mach/
+    
+    when initial make call has subdir= explicitly set.
+    
+    * sysdeps/mach/Makefile ($(patsubst
+    mach%,m\%h%,$(mach-before-compile))): Force subdir to mach when
+    calling $(MAKE).
+    * sysdeps/mach/hurd/Makefile ($(patsubst %,$(hurd-objpfx)hurd/%.%,auth
+    io fs process)): Force subdir to hurd when calling $(MAKE).
+    ($(common-objpfx)hurd/../mach/RPC_task_get_sampled_pcs.c): Force
+    subdir to mach when calling $(MAKE).
 
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
+commit 697ed91ca901f8e2ce3ba2b7cf69cdb18c8b37ad
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Tue Sep 8 01:26:01 2015 +0200
 
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix parallel build of before-compile targets.
+    
+    * sysdeps/mach/Makefile ($(patsubst
+    mach%,m\%h%,$(mach-before-compile))): Move rule to dedicated
+    mach-before-compile target.
+    * sysdeps/mach/hurd/Makefile ($(patsubst %,$(hurd-objpfx)hurd/%.%,auth
+    io fs process)): Move rule to dedicated hurd-before-compile target.
