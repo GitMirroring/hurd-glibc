@@ -1,16 +1,8 @@
-Subject: Baseline for our topic branches.
+commit 6f8222a1c52a9e577925b90d16b95be10ef50596
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Tue Apr 19 23:27:27 2016 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix gprof timing
+    
+    	* sysdeps/mach/hurd/profil.c (__profile_frequency): Return tick
+    	frequency instead of tick length in us.
