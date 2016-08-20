@@ -80,3 +80,4 @@ cvs/hurd_raise_signal
 cvs/hidden
 t/faccessat
 t/eintr
+cvs/errnos.d
