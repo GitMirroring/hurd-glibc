@@ -144,7 +144,7 @@ _hurd_tls_init (tcbhead_t *tcb)
 
 out:
   __mach_port_deallocate (__mach_task_self (), self);
-  return 0;
+  return msg;
 }
 
 /* Code to initially initialize the thread pointer.  This might need
