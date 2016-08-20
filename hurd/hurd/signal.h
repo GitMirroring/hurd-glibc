@@ -205,7 +205,7 @@ _hurd_critical_section_lock (void)
       /* The thread variable is unset; this must be the first time we've
 	 asked for it.  In this case, the critical section flag cannot
 	 possible already be set.  Look up our sigstate structure the slow
-	 way; this locks the sigstate lock.  */
+	 way.  */
       ss = *location = _hurd_thread_sigstate (self);
       __mach_port_deallocate (__mach_task_self (), self);
     }
