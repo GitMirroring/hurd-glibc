@@ -1,16 +1,11 @@
-Subject: Baseline for our topic branches.
+commit fe43d0f464fa97f0cb4c08f3303f6a7aadd638f9
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Mar 20 16:44:44 2016 +0100
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    hurd: Break errnos.d / libc-modules.h dependency loop
+    
+    Generating errnos.d does not actually need libc-modules.h.
+    
+    * sysdeps/mach/hurd/Makefile ($(common-objpfx)errnos.d): Strip
+    "-include $(common-objpfx)libc-modules.h" from CPPFLAGS, and do not
+    depend on libc-modules.h,
