@@ -1,5 +1,5 @@
 /* Check __ppc_get_timebase() for architecture changes
-   Copyright (C) 2012 Free Software Foundation, Inc.
+   Copyright (C) 2012-2015 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -22,6 +22,7 @@
 
 #include <inttypes.h>
 #include <stdio.h>
+#include <stdint.h>
 
 #include <sys/platform/ppc.h>
 
@@ -38,7 +39,7 @@ do_test (void)
   if (t1 != t2 && t1 != t3 && t2 != t3)
     return 0;
 
-  printf ("Fail: timebase reads should always be different.");
+  printf ("Fail: timebase reads should always be different.\n");
   return 1;
 }
 

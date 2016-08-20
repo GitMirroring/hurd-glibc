@@ -1,20 +1,18 @@
 #ifndef	_NETDB_H
 #include <resolv/netdb.h>
+#include <stdint.h>
 
 #ifndef _ISOMAC
 /* Macros for accessing h_errno from inside libc.  */
-# undef  h_errno
-# ifdef _LIBC_REENTRANT
-#  include <tls.h>
-#  ifndef NOT_IN_libc
+# if IS_IN_LIB
+#  undef  h_errno
+#  if IS_IN (libc)
 #   define h_errno __libc_h_errno
 #  else
-#   define h_errno h_errno	/* For #ifndef h_errno tests.  */
+#   define h_errno __h_errno
 #  endif
 extern __thread int h_errno attribute_tls_model_ie;
-# else
-extern int h_errno;
-# endif	/* _LIBC_REENTRANT */
+# endif /* IS_IN_LIB */
 # define __set_h_errno(x) (h_errno = (x))
 
 libc_hidden_proto (hstrerror)

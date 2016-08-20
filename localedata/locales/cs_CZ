@@ -15,7 +15,6 @@ comment_char %
 % Date: 1999-02-07
 % Application: general
 % Users: general
-% Repertoiremap: mnemonic.ds
 % Charset: ISO_8859-2:1987
 % Distribution and use is free, also for commercial purposes.
 
@@ -128,7 +127,7 @@ category  "cs_CZ:2000";LC_PAPER
 category  "cs_CZ:2000";LC_NAME
 category  "cs_CZ:2000";LC_ADDRESS
 category  "cs_CZ:2000";LC_TELEPHONE
-
+category  "cs_CZ:2000";LC_MEASUREMENT
 END LC_IDENTIFICATION
 
 %% Poøadí znakù
@@ -2472,7 +2471,8 @@ int_prefix     "<U0034><U0032><U0030>"
 END LC_TELEPHONE
 
 LC_MEASUREMENT
-measurement    1
+% metric
+measurement 1
 END LC_MEASUREMENT
 
 LC_NAME
