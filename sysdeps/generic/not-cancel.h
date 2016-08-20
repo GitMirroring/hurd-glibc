@@ -20,7 +20,7 @@
 /* By default we have none.  Map the name to the normal functions.  */
 
 /* Uncancelable open.  */
-#if IS_IN(libc) || IS_IN(libpthread) || IS_IN(librt)
+#if IS_IN (libc) || IS_IN (libpthread) || IS_IN (librt)
 # define open_not_cancel(name, flags, mode) \
   __libc_open (name, flags, mode)
 # define open_not_cancel_2(name, flags) \

@@ -16,7 +16,7 @@
    License along with the GNU C Library; if not, see
    <http://www.gnu.org/licenses/>.  */
 
-#if IS_IN(rtld)
+#if IS_IN (rtld)
 /*
  * rtld can not access TLS too early, thus rtld_errno.
  *
