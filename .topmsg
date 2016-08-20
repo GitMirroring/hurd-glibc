@@ -1,16 +1,3 @@
-Subject: Baseline for our topic branches.
+Hardcoded nptl path...
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+https://sourceware.org/ml/libc-alpha/2016-03/msg00437.html
