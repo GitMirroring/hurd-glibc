@@ -1,16 +1,8 @@
-Subject: Baseline for our topic branches.
+commit fb304035c41c7ee2afede51e5e8568974549ba5e
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Wed Nov 25 01:09:13 2015 +0100
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix RPC breakage when longjumping from signal handler
+    
+    	* hurd/sigunwind.c (_hurdsig_longjmp_from_handler): Destroy reply port
+    	of interrupted RPC instead of restoring it.
