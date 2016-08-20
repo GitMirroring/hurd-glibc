@@ -1,16 +1,7 @@
-Subject: Baseline for our topic branches.
+commit 86955bf62e5690f65995ee8055b1ed529f80842b
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Fri Aug 7 09:53:56 2015 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix sysdeps/i386/fpu/s_scalbn.S build
+    
+    * math/Versions (libc: GLIBC_2_20): New (empty) version set.
