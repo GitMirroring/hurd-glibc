@@ -84,3 +84,4 @@ cvs/errnos.d
 cvs/mach-syscalls.mk
 t/allocalim
 cvs/bootstrap
+cvs/csu_crt0
