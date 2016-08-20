@@ -1,16 +1,17 @@
-Subject: Baseline for our topic branches.
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Subject: [PATCH] Implement faccessat without AT_EACCESS flag
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+* hurd/hurd/fd.h: Include <fcntl.h>
+(__hurd_at_flags): New function.
+* hurd/lookup-at.c (__file_name_lookup_at): Replace flag computation
+with call to __hurd_at_flags.
+* include/unistd.h (__faccessat): Add declaration.
+* sysdeps/mach/hurd/access.c (__access): Move implementation to
+__faccessat, and replace it with a call to __faccessat.
+* sysdeps/mach/hurd/euidaccess.c (__euidaccess): Replace implementation
+with a call to __faccessat.
+* sysdeps/mach/hurd/faccessat.c (faccessat): Rename into...
+(__faccessat): ... this. Move implementation of __access into it when
+AT_FLAGS does not contain AT_EACCESS. Make it call __hurd_at_flags, add
+reauthenticate_cwdir_at helper to implement AT mechanism.
+(faccessat): Define weak alias.
