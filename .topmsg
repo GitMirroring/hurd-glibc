@@ -1,16 +1,17 @@
-Subject: Baseline for our topic branches.
+commit edd4cbcf83fb466dd8a1b5d63d55b1fea96356fe
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Fri Aug 7 01:38:39 2015 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix gcrt0.o compilation
+    
+    When static-start-installed-name is different from
+    start-installed-name, we must not use the shared objects.
+    
+    * csu/Makefile
+    (extra-objs): Add gmon-start.o when building shared library and
+    $(static-start-installed-name) is different from
+    $(start-installed-name).
+    $(objpfx)g$(static-start-installed-name): When building shared
+    library and $(static-start-installed-name) is different from
+    $(static-start-installed-name), revert to non-shared rule,
+    i.e. using $(objpfx)% and gmon-start.o.
