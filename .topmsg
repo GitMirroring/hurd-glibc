@@ -1,16 +1,9 @@
-Subject: Baseline for our topic branches.
+commit 94d211c87955d79fe6a74d7385bff014cfc95192
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Mon May 30 19:03:01 2016 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Add more hurd exception to local headers list
+    
+    	* scripts/check-local-headers.sh (exclude): Add hurd/ihash.h, and
+    	include .*-.*/ in addition to .*-.*-.*/ (i.e. i386-gnu in addition to
+    	i386-linux-gnu).
