@@ -82,3 +82,4 @@ t/faccessat
 t/eintr
 cvs/errnos.d
 cvs/mach-syscalls.mk
+t/allocalim
