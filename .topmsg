@@ -1,16 +1,8 @@
-Subject: Baseline for our topic branches.
+commit 3904414a3008751ffcaf18fbe33bd34812b7bfe5
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Mon May 30 01:24:09 2016 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    hurd: fix _hurd_self_sigstate reference from ____longjmp_chk
+    
+    	* sysdeps/mach/hurd/i386/____longjmp_chk.S (____longjmp_chk) [PIC]:
+    	  Use PLT entry for calling _hurd_self_sigstate.
