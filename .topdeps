@@ -87,3 +87,4 @@ cvs/bootstrap
 cvs/csu_crt0
 cvs/s_scalbn
 cvs/auxv
+cvs/gprof-tick
