@@ -97,3 +97,4 @@ cvs/check-local-headers
 cvs/IPV6_PKTINFO
 t/bind_umask2
 cvs/fork_port_leak
+t/bootstrap
