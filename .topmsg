@@ -1,16 +1,29 @@
-Subject: Baseline for our topic branches.
+commit 2a517d91af918aecd9b603b7a09f696d774de3e6
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Apr 24 17:22:57 2016 +0200
 
----
+    non-linux: Apply RFC3542 obsoletion of RFC2292 macros
+    
+    	RFC2292 macros were obsoleted by RFC3542, and should not be exposed
+    	any more. Notably since IPV6_PKTINFO has been reintroduced with a
+    	completely different API.
+    
+    	* bits/in.h (IPV6_PKTINFO): Rename to IPV6_2292PKTINFO.
+    	(IPV6_HOPOPTS): Rename to IPV6_2292HOPOPTS.
+    	(IPV6_DSTOPTS): Rename to IPV6_2292DSTOPTS.
+    	(IPV6_RTHDR): Rename to IPV6_2292RTHDR.
+    	(IPV6_PKTOPTIONS): Rename to IPV6_2292PKTOPTIONS.
+    	(IPV6_HOPLIMIT): Rename to IPV6_2292HOPLIMIT.
+    	(IPV6_RECVPKTINFO): New macro.
+    	(IPV6_PKTINFO): New macro.
 
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
+commit d454fd21f4366fc529f83fdcd8a1113c5b49853e
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Sun Apr 24 19:24:36 2016 +0200
 
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    non-linux: Apply RFC3542 obsoletion of RFC2292 macros
+    
+    (IPV6_RECVHOPLIMIT, IPV6_HOPLIMIT, IPV6_RECVHOPOPTS, IPV6_HOPOPTS,
+    IPV6_RTHDRDSTOPTS, IPV6_RECVRTHDR, IPV6_RTHDR, IPV6_RECVDSTOPTS,
+    IPV6_DSTOPTS, IPV6_RECVPATHMTU, IPV6_PATHMTU, IPV6_DONTFRAG):
+    New macros.
