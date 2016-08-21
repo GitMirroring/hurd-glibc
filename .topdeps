@@ -95,3 +95,4 @@ cvs/raise-longjump
 cvs/cache-mach_host_self
 cvs/check-local-headers
 cvs/IPV6_PKTINFO
+t/bind_umask2
