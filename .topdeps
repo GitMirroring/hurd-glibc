@@ -94,3 +94,4 @@ cvs/O_DIRECTORY
 cvs/raise-longjump
 cvs/cache-mach_host_self
 cvs/check-local-headers
+cvs/IPV6_PKTINFO
