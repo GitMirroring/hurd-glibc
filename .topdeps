@@ -1,3 +1,4 @@
 baseline
 t/tls-threadvar
 t/sysvshm
+t/extern_inline
