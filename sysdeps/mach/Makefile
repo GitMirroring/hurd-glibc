@@ -62,6 +62,7 @@ else ifeq (nis,$(subdir))
 else ifeq (nss,$(subdir))
   LDLIBS-nss.so += -lmachuser
   LDLIBS-nss_files.so += -lmachuser
+  LDLIBS-nss_db.so += -lmachuser
 else ifeq (posix,$(subdir))
   LDLIBS-tst-rfc3484 += -lmachuser
   LDLIBS-tst-rfc3484-2 += -lmachuser
