@@ -17,6 +17,7 @@ Subject: [PATCH] Introduce gsync-based locks to glibc.
 * sysdeps/mach/Makefile: Add libmachuser as dependencies for some libs.
 * sysdeps/mach/bits/libc-lock.h: Reimplemented libc internal locks
   with lll, cleanup routines now use gcc's cleanup attribute
+* manual/errno.texi: New errno values.
 * sysdeps/mach/hurd/bits/errno.h: New errno values.
 * sysdeps/mach/hurd/bits/libc-lock.h: Removed file.
 * sysdeps/mach/hurd/malloc-machine.h: Reimplemented malloc locks.

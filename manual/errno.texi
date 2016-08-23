@@ -993,6 +993,18 @@ the normal result is for the operations affected to complete with this
 error; @pxref{Cancel AIO Operations}.
 @end deftypevr
 
+@comment errno.h
+@comment GNU: Owner died
+@deftypevr Macro int EOWNERDEAD
+@comment errno 120
+@end deftypevr
+
+@comment errno.h
+@comment GNU: State not recoverable
+@deftypevr Macro int ENOTRECOVERABLE
+@comment errno 121
+@end deftypevr
+
 
 @emph{The following error codes are defined by the Linux/i386 kernel.
 They are not yet documented.}
