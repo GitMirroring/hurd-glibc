@@ -1,6 +1,1 @@
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Subject: [PATCH] t/gsync-libc-merge
-
-<patch description>
-
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Just a merge branch, to prepare for gsync-libc
