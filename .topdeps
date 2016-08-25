@@ -99,3 +99,4 @@ t/bind_umask2
 cvs/fork_port_leak
 t/bootstrap
 t/gsync-libc
+t/libc_cleanup
