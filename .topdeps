@@ -100,3 +100,4 @@ cvs/fork_port_leak
 t/bootstrap
 t/gsync-libc
 t/libc_cleanup
+t/pthread_deps
