@@ -1,16 +1,12 @@
-Subject: Baseline for our topic branches.
+commit aea5c83461dac53b8619b7bf2ef1fb348ecb4ef1
+Author: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Date:   Tue Sep 20 21:58:36 2016 +0200
 
----
-
-This need not strictly be a TopGit branch, but it is for easy synchronization
-between different machines.
-
-As the baseline is merged into the topic branches, it is forward-only.
-
-To advance it:
-
-    $ echo [SHA1] > .topdeps
-    $ git commit -m Advance. -- .topdeps
-    $ tg update
-
----
+    Fix exc2signal.c template
+    
+    As a follow-up to 0e3426bbcf2ff61d06d580fc9362fde79953a281
+    
+            * hurd/exc2signal.c: #include <hurd/signal.h>
+            (_hurd_exception2signal): Replace 'exception', 'code', 'subcode',
+            'sigcode', 'error' parameters with 'detail' parameter.  Fix code
+            accordingly.
