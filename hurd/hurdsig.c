@@ -1165,7 +1165,7 @@ static int
 post_all_pending_signals (void (*reply) (void))
 {
   struct hurd_sigstate *ss;
-  sigset_t pending;
+  sigset_t pending = 0;
 
   for (;;)
     {
