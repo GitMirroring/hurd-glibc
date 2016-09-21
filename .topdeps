@@ -101,3 +101,4 @@ t/bootstrap
 t/gsync-libc
 t/libc_cleanup
 t/pthread_deps
+cvs/mallocfork
