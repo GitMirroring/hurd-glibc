@@ -131,6 +131,7 @@ libc {
     _hurd_sigstate_pending;
     _hurd_sigstate_unlock;
     _hurd_sigstate_delete;
+  }
   GLIBC_2.19 {
     # These always existed as inlines but the real functions were not exported.
     _hurd_fd_error_signal; _hurd_fd_error;
