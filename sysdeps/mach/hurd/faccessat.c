@@ -28,7 +28,7 @@
 #include <hurd/lookup.h>
 
 int
-faccessat (int fd, const char *file, int type, int at_flags)
+__faccessat (int fd, const char *file, int type, int at_flags)
 {
   error_t err;
   file_t rcrdir, rcwdir, io;
