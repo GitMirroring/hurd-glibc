@@ -1,5 +1,5 @@
 /* Test for access to file, relative to open directory.  Hurd version.
-   Copyright (C) 2006-2015 Free Software Foundation, Inc.
+   Copyright (C) 2006-2016 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -28,11 +28,7 @@
 #include <hurd/lookup.h>
 
 int
-__faccessat (fd, file, type, at_flags)
-     int fd;
-     const char *file;
-     int type;
-     int at_flags;
+faccessat (int fd, const char *file, int type, int at_flags)
 {
   error_t err;
   file_t rcrdir, rcwdir, io;
