@@ -218,7 +218,7 @@ void *__libc_getspecific (__libc_key_t key);
 
 /* Hide the definitions which are only supposed to be used inside libc in
    a separate file.  This file is not present in the installation!  */
-# include <bits/libc-lockP.h>
+# include <libc-lockP.h>
 #endif
 
 #endif	/* libc-lock.h */
