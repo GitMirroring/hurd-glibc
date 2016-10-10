@@ -287,10 +287,10 @@ AC_ARG_ENABLE([all-warnings],
 AC_SUBST(all_warnings)
 
 AC_ARG_ENABLE([werror],
-	      AC_HELP_STRING([--disable-werror],
-			     [do not build with -Werror]),
+	      AC_HELP_STRING([--enable-werror],
+			     [build with -Werror]),
 	      [enable_werror=$enableval],
-	      [enable_werror=yes])
+	      [enable_werror=no])
 AC_SUBST(enable_werror)
 
 AC_ARG_ENABLE([multi-arch],
