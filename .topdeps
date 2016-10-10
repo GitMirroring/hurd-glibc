@@ -72,3 +72,4 @@ t/pthread_deps
 cvs/mallocfork
 t/timer_routines
 cvs/build
+t/no-werror
