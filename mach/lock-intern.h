@@ -42,7 +42,7 @@ void __spin_lock_init (__spin_lock_t *__lock);
 _EXTERN_INLINE void
 __spin_lock_init (__spin_lock_t *__lock)
 {
-  *__lock = LLL_INITIALIZER;
+  *__lock = __SPIN_LOCK_INITIALIZER;
 }
 #endif
 
