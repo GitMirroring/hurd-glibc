@@ -1,6 +1,7 @@
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Subject: [PATCH] t/ONSTACK
+Subject: [PATCH] Fix SS_ONSTACK support
 
-<patch description>
-
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+* sysdeps/mach/hurd/i386/sigreturn.c (__sigreturn2): New function,
+unlocks SS and returns to the saved PC.
+(__sigreturn): Do not unlock SS, and "return" into __sigreturn2 on the
+thread stack instead of the saved PC.
