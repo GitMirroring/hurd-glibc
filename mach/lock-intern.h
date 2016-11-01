@@ -30,7 +30,7 @@
 
 void __spin_lock_init (__spin_lock_t *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE void
 __spin_lock_init (__spin_lock_t *__lock)
 {
@@ -46,7 +46,7 @@ extern void __spin_lock_solid (__spin_lock_t *__lock);
 
 void __spin_lock (__spin_lock_t *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE void
 __spin_lock (__spin_lock_t *__lock)
 {
@@ -80,7 +80,7 @@ extern void __mutex_unlock_solid (void *__lock);
 
 void __mutex_lock (void *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE void
 __mutex_lock (void *__lock)
 {
@@ -93,7 +93,7 @@ __mutex_lock (void *__lock)
 
 void __mutex_unlock (void *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE void
 __mutex_unlock (void *__lock)
 {
@@ -105,7 +105,7 @@ __mutex_unlock (void *__lock)
 
 int __mutex_trylock (void *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE int
 __mutex_trylock (void *__lock)
 {
