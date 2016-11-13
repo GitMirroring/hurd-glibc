@@ -36,7 +36,7 @@ typedef volatile int __spin_lock_t;
 
 void __spin_unlock (__spin_lock_t *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE void
 __spin_unlock (__spin_lock_t *__lock)
 {
@@ -51,7 +51,7 @@ __spin_unlock (__spin_lock_t *__lock)
 
 int __spin_try_lock (__spin_lock_t *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE int
 __spin_try_lock (__spin_lock_t *__lock)
 {
@@ -67,7 +67,7 @@ __spin_try_lock (__spin_lock_t *__lock)
 
 int __spin_lock_locked (__spin_lock_t *__lock);
 
-#ifdef __USE_EXTERN_INLINES
+#if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE int
 __spin_lock_locked (__spin_lock_t *__lock)
 {
