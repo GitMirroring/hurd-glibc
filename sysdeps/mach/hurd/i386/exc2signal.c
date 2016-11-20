@@ -52,7 +52,7 @@ exception2signal (struct hurd_signal_detail *detail, int *signo, int posix)
 
 	default:
 	  *signo = SIGBUS;
-	  detail->code = 0;
+	  detail->code = posix ? BUS_ADRERR : detail->exc_subcode;
 	  break;
 	}
       detail->error = detail->exc_code;
