@@ -75,3 +75,4 @@ cvs/build
 t/no-werror
 t/ONSTACK
 t/EGREGIOUS-fr
+t/NOFOLLOW
