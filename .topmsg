@@ -1,10 +1,10 @@
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Subject: [PATCH] hurd: Fix O_NOFOLLOW
+Subject: [PATCH] hurd: Fix O_DIRECTORY | O_NOFOLLOW
 
-The error code documented by POSIX for opening a symlink with O_NOFOLLOW
-is ELOOP.
-
-Also, if the translator does not expose symlink as a symlink translator but
-as a S_IFLNK file, O_NOFOLLOW needs to return ELOOP too.
+Appending / to the path to be looked up makes us always follow a final
+symlink, even with O_NOTRANS (since the final resolution is after the
+'/').  In the O_DIRECTORY | O_NOFOLLOW case, we thus have to really open
+the node and stat it, which we already do anyway, and check for
+directory type.
 
 Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
