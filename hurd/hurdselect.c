@@ -288,7 +288,7 @@ _hurd_select (int nfds,
       portset = MACH_PORT_NULL;
 
       for (i = firstfd; i <= lastfd; ++i)
-	if (d[i].type & SELECT_ERROR)
+	if (!(d[i].type & ~SELECT_ERROR))
 	  d[i].reply_port = MACH_PORT_NULL;
 	else
 	  {
