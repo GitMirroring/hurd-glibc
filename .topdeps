@@ -78,3 +78,4 @@ t/EGREGIOUS-fr
 t/NOFOLLOW
 t/NOFOLLOW-DIRECTORY
 t/libc_rwlock_recursive
+t/magic-pid
