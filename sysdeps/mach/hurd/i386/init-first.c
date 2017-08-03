@@ -197,7 +197,8 @@ init (int *data)
 
   /* We need to setup TLS before starting the signal thread.  */
   extern void __pthread_initialize_minimal (void);
-  __pthread_initialize_minimal ();
+  if (__pthread_initialize_minimal != NULL)
+    __pthread_initialize_minimal ();
 #endif
 
 
