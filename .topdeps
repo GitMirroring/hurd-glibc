@@ -79,3 +79,4 @@ t/NOFOLLOW
 t/NOFOLLOW-DIRECTORY
 t/libc_rwlock_recursive
 t/magic-pid
+t/thread-linkspace
