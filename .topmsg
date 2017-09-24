@@ -1,7 +1,5 @@
-From: Thomas Schwinge <thomas@schwinge.name>
-Subject: [PATCH] tls-threadvar
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Subject: [PATCH] Fix thread linkspace
 
-replace the custom threadvar mechanism with generic TLS.
-That will fix sigaltstack.
-
-Note: the added reply_port and _hurd_sigstate fields should be kept last.
+Libc uses some thread functions, but should not expose the corresponding
+symbols, so call aliases.
