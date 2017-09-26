@@ -156,8 +156,8 @@ __libc_sendmsg (int fd, const struct msghdr *message, int flags)
 	  mach_port_t rendezvous  = __mach_reply_port (), reply;
 	  struct cmsgcred *ucredp;
 
-	  err = mach_port_insert_right (mach_task_self (), rendezvous,
-					rendezvous, MACH_MSG_TYPE_MAKE_SEND);
+	  err = __mach_port_insert_right (mach_task_self (), rendezvous,
+					  rendezvous, MACH_MSG_TYPE_MAKE_SEND);
 	  ports[nports++] = rendezvous;
 	  if (err)
 	    goto out;
