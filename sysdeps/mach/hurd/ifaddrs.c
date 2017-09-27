@@ -232,7 +232,7 @@ __getifaddrs (struct ifaddrs **ifap)
 		}
 	      else
 		{
-		  addr = strndup (addr, cidr_a - addr);
+		  addr = __strndup (addr, cidr_a - addr);
 		  cidr = atoi (cidr_a + 1);
 		}
 
