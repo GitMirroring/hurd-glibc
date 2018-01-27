@@ -2,7 +2,8 @@ From: Agustina Arzille <avarzille@riseup.net>
 Subject: [PATCH] Introduce gsync-based locks to glibc.
 
 * hurd/Makefile: Add hurdlock.
-* hurd/Versions: Added new entry to export the above interface.
+* hurd/Versions: Added new entry to export the above interface. Remove
+__libc_getspecific.
 * hurd/hurdlock.c: New file.
 * hurd/hurdlock.h: New file.
 * hurd/hurdpid.c: Include <lowlevellock.h>
@@ -14,9 +15,12 @@ Subject: [PATCH] Introduce gsync-based locks to glibc.
 * mach/lock-intern.h: Use lll to implement spinlocks.
 * mach/lowlevellock.h: New file
 * mach/mutex-init.c: Rewrite mutex initialization.
+* sysdeps/mach/hurd/cthreads.c: Include <cthreads.h>
+(__libc_getspecific): Remove function.
 * sysdeps/mach/Makefile: Add libmachuser as dependencies for some libs.
 * sysdeps/mach/bits/libc-lock.h: Reimplemented libc internal locks
-  with lll, cleanup routines now use gcc's cleanup attribute
+  with lll, cleanup routines now use gcc's cleanup attribute.
+  use pthread_key* for libc_key*
 * manual/errno.texi: New errno values.
 * sysdeps/mach/hurd/bits/errno.h: New errno values.
 * sysdeps/mach/hurd/bits/libc-lock.h: Removed file.

@@ -143,7 +143,6 @@ libc {
 
     # cthreads functions with stubs in libc
     cthread_keycreate; cthread_getspecific; cthread_setspecific;
-    __libc_getspecific;
   }
 
   GLIBC_PRIVATE {
