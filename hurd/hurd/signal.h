@@ -168,7 +168,7 @@ extern int _hurd_core_limit;
    interrupted lest the signal handler try to take the same lock and
    deadlock result.  */
 
-void *_hurd_critical_section_lock (void);
+extern void *_hurd_critical_section_lock (void);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
 #  if IS_IN (libc)
@@ -199,7 +199,7 @@ _hurd_critical_section_lock (void)
 #  endif
 #endif
 
-void _hurd_critical_section_unlock (void *our_lock);
+extern void _hurd_critical_section_unlock (void *our_lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
 #  if IS_IN (libc)
