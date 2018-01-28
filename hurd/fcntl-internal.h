@@ -1,4 +1,5 @@
-/* Copyright (C) 2008-2018 Free Software Foundation, Inc.
+/* Helper functions for translating between O_* and SOCK_* flags.
+   Copyright (C) 2008-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -27,8 +28,7 @@ verify ((SOCK_CLOEXEC & SOCK_TYPE_MASK) == 0);
 verify ((SOCK_NONBLOCK & SOCK_TYPE_MASK) == 0);
 
 
-/* Helper functions for translating between O_* and SOCK_* flags.  */
-
+/* Convert from SOCK_* flags to O_* flags */
 __extern_always_inline
 int
 sock_to_o_flags (int in)
@@ -43,6 +43,7 @@ sock_to_o_flags (int in)
   return out;
 }
 
+/* Convert from O_* flags to SOCK_* flags */
 __extern_always_inline
 int
 o_to_sock_flags (int in)
