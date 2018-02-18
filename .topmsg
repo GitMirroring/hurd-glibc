@@ -1,7 +1,8 @@
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Subject: [PATCH] support timer routines
 
-TODO: this is just browntape-fixing...
-
-* sysdeps/pthread/timer_routines.c: Do not include nptl/pthreadP.h
-Do not define some unused or unsupported functions.
+* sysdeps/pthread/timer_routines.c: Include <timer_routines.h> instead
+of <nptl/pthreadP.h>.
+[!defined DELAYTIMER_MAX] (DELAYTIMER_MAX): Define to INT_MAX.
+(thread_attr_compare): Move function to...
+* sysdeps/nptl/timer_routines.h: ... new header.
