@@ -29,8 +29,11 @@
 #include <sys/syscall.h>
 
 #include "posix-timer.h"
-//#include <nptl/pthreadP.h>
+#include <timer_routines.h>
 
+#ifndef DELAYTIMER_MAX
+# define DELAYTIMER_MAX INT_MAX
+#endif
 
 /* Number of threads used.  */
 #define THREAD_MAXNODES	16
@@ -395,9 +398,6 @@ thread_func (void *arg)
 		    {
 		      timespec_add (&timer->expirytime, &timer->expirytime,
 				    &timer->value.it_interval);
-#ifndef DELAYTIMER_MAX
-#define DELAYTIMER_MAX INT_MAX
-#endif
 		      if (timer->overrun_count < DELAYTIMER_MAX)
 			++timer->overrun_count;
 		    }
@@ -484,33 +484,6 @@ __timer_thread_wakeup (struct thread_node *thread)
   pthread_cond_broadcast (&thread->cond);
 }
 
-#if 0
-/* Compare two pthread_attr_t thread attributes for exact equality.
-   Returns 1 if they are equal, otherwise zero if they are not equal
-   or contain illegal values.  This version is NPTL-specific for
-   performance reason.  One could use the access functions to get the
-   values of all the fields of the attribute structure.  */
-static int
-thread_attr_compare (const pthread_attr_t *left, const pthread_attr_t *right)
-{
-  struct pthread_attr *ileft = (struct pthread_attr *) left;
-  struct pthread_attr *iright = (struct pthread_attr *) right;
-
-  return (ileft->flags == iright->flags
-	  && ileft->schedpolicy == iright->schedpolicy
-	  && (ileft->schedparam.sched_priority
-	      == iright->schedparam.sched_priority)
-	  && ileft->guardsize == iright->guardsize
-	  && ileft->stackaddr == iright->stackaddr
-	  && ileft->stacksize == iright->stacksize
-	  && ((ileft->cpuset == NULL && iright->cpuset == NULL)
-	      || (ileft->cpuset != NULL && iright->cpuset != NULL
-		  && ileft->cpusetsize == iright->cpusetsize
-		  && memcmp (ileft->cpuset, iright->cpuset,
-			     ileft->cpusetsize) == 0)));
-}
-#endif
-
 
 /* Search the list of active threads and find one which has matching
    attributes.  Global mutex lock must be held by caller.  */
@@ -518,7 +491,6 @@ struct thread_node *
 __timer_thread_find_matching (const pthread_attr_t *desired_attr,
 			      clockid_t desired_clock_id)
 {
-#if 0
   struct list_head *iter = list_first (&thread_active_list);
 
   while (iter != list_null (&thread_active_list))
@@ -531,7 +503,6 @@ __timer_thread_find_matching (const pthread_attr_t *desired_attr,
 
       iter = list_next (iter);
     }
-#endif
 
   return NULL;
 }
