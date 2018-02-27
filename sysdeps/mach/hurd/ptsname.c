@@ -39,8 +39,7 @@ ptsname (int fd)
 }
 
 
-/* We can't make use of STP, but do it that way for conformity with the Linux
-   version...  */
+/* We don't need STP, but fill it for conformity with the Linux version...  */
 int
 __ptsname_internal (int fd, char *buf, size_t buflen, struct stat64 *stp)
 {
@@ -56,6 +55,12 @@ __ptsname_internal (int fd, char *buf, size_t buflen, struct stat64 *stp)
     {
       errno = ERANGE;
       return ERANGE;
+    }
+
+  if (stp)
+    {
+      if (__xstat64 (_STAT_VER, peername, stp) < 0)
+	return errno;
     }
 
   memcpy (buf, peername, len);
