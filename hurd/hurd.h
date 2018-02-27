@@ -46,7 +46,7 @@
 #define _HURD_H_EXTERN_INLINE __extern_inline
 #endif
 
-int __hurd_fail (error_t err);
+extern int __hurd_fail (error_t err);
 
 #ifdef __USE_EXTERN_INLINES
 _HURD_H_EXTERN_INLINE int
