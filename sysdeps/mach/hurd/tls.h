@@ -56,15 +56,19 @@
 #ifndef __ASSEMBLER__
 #include <mach/mach_traps.h>
 #include <atomic.h>
-/* Temporary poor-man's global scope switch support: just busy-waits */
-#define THREAD_GSCOPE_SET_FLAG() \
-	asm volatile ("lock incl %0":"=m"(GL(dl_thread_gscope_count)))
-#define THREAD_GSCOPE_RESET_FLAG() \
-	asm volatile ("lock decl %0":"=m"(GL(dl_thread_gscope_count)))
-#define THREAD_GSCOPE_WAIT() \
-  while (GL(dl_thread_gscope_count)) { \
-    __swtch_pri (0); \
-  }
+/* Temporary poor-man's global scope switch support */
+#define THREAD_GSCOPE_SET_FLAG()					      \
+	atomic_increment(&GL(dl_thread_gscope_count))
+#define THREAD_GSCOPE_RESET_FLAG() do {					      \
+	if (atomic_decrement_val(&GL(dl_thread_gscope_count)) == 0)	      \
+		lll_wake(&GL(dl_thread_gscope_count), 0);		      \
+} while (0)
+#define THREAD_GSCOPE_WAIT() do {					      \
+	int count;							      \
+	while ((count = GL(dl_thread_gscope_count))) {			      \
+		lll_wait(&GL(dl_thread_gscope_count), count, 0);	      \
+	}								      \
+} while (0)
 #endif
 
 #endif /* tls.h */
