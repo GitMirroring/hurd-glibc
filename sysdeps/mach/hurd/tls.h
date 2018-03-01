@@ -27,6 +27,7 @@
 # include <sysdep.h>
 # include <mach/mig_errors.h>
 # include <mach.h>
+# include <atomic.h>
 
 
 /* This is the size of the initial TCB.  */
@@ -51,10 +52,6 @@
 # define GET_DTV(descr) \
   (((tcbhead_t *) (descr))->dtv)
 
-#endif /* !ASSEMBLER */
-
-#ifndef __ASSEMBLER__
-#include <atomic.h>
 /* Temporary poor-man's global scope switch support */
 #define THREAD_GSCOPE_GLOBAL
 #define THREAD_GSCOPE_SET_FLAG()					      \
@@ -69,6 +66,8 @@
 		lll_wait(&GL(dl_thread_gscope_count), count, 0);	      \
 	}								      \
 } while (0)
-#endif
+
+#endif /* !ASSEMBLER */
+
 
 #endif /* tls.h */
