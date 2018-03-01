@@ -57,6 +57,7 @@
 #include <mach/mach_traps.h>
 #include <atomic.h>
 /* Temporary poor-man's global scope switch support */
+#define THREAD_GSCOPE_GLOBAL
 #define THREAD_GSCOPE_SET_FLAG()					      \
 	atomic_increment(&GL(dl_thread_gscope_count))
 #define THREAD_GSCOPE_RESET_FLAG() do {					      \
