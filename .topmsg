@@ -5,7 +5,6 @@ Subject: [PATCH] hurd: add gscope support
 Define variable.
 * sysdeps/generic/ldsodefs.h [THREAD_GSCOPE_GLOBAL] (struct
 rtld_global): Add _dl_thread_gscope_count member.
-* sysdeps/mach/hurd/tls.h [!defined __ASSEMBLER__]: Include
-<atomic.h>.
+* sysdeps/mach/hurd/tls.h: Include <atomic.h>.
 [!defined __ASSEMBLER__] (THREAD_GSCOPE_GLOBAL, THREAD_GSCOPE_SET_FLAG,
 THREAD_GSCOPE_RESET_FLAG, THREAD_GSCOPE_WAIT): Define macros.
