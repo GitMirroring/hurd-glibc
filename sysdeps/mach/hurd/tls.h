@@ -54,7 +54,6 @@
 #endif /* !ASSEMBLER */
 
 #ifndef __ASSEMBLER__
-#include <mach/mach_traps.h>
 #include <atomic.h>
 /* Temporary poor-man's global scope switch support */
 #define THREAD_GSCOPE_GLOBAL
