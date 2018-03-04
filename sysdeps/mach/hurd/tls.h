@@ -27,6 +27,7 @@
 # include <sysdep.h>
 # include <mach/mig_errors.h>
 # include <mach.h>
+# include <atomic.h>
 
 
 /* This is the size of the initial TCB.  */
@@ -51,20 +52,27 @@
 # define GET_DTV(descr) \
   (((tcbhead_t *) (descr))->dtv)
 
+/* Global scope switch support.  */
+#define THREAD_GSCOPE_IN_TCB      0
+#define THREAD_GSCOPE_GLOBAL
+#define THREAD_GSCOPE_SET_FLAG() \
+  atomic_exchange_and_add_acq (&GL(dl_thread_gscope_count), 1)
+#define THREAD_GSCOPE_RESET_FLAG() \
+  do 									      \
+    if (atomic_exchange_and_add_rel (&GL(dl_thread_gscope_count), -1) == 1)   \
+      lll_wake (&GL(dl_thread_gscope_count), 0);			      \
+  while (0)
+#define THREAD_GSCOPE_WAIT() \
+  do 									      \
+    {									      \
+      int count;							      \
+      atomic_write_barrier ();						      \
+      while ((count = GL(dl_thread_gscope_count)))			      \
+        lll_wait (&GL(dl_thread_gscope_count), count, 0);		      \
+    }									      \
+  while (0)
+
 #endif /* !ASSEMBLER */
 
-#ifndef __ASSEMBLER__
-#include <mach/mach_traps.h>
-#include <atomic.h>
-/* Temporary poor-man's global scope switch support: just busy-waits */
-#define THREAD_GSCOPE_SET_FLAG() \
-	asm volatile ("lock incl %0":"=m"(GL(dl_thread_gscope_count)))
-#define THREAD_GSCOPE_RESET_FLAG() \
-	asm volatile ("lock decl %0":"=m"(GL(dl_thread_gscope_count)))
-#define THREAD_GSCOPE_WAIT() \
-  while (GL(dl_thread_gscope_count)) { \
-    __swtch_pri (0); \
-  }
-#endif
 
 #endif /* tls.h */
