@@ -53,6 +53,7 @@
   (((tcbhead_t *) (descr))->dtv)
 
 /* Global scope switch support.  */
+#define THREAD_GSCOPE_IN_TCB      0
 #define THREAD_GSCOPE_GLOBAL
 #define THREAD_GSCOPE_SET_FLAG() \
   atomic_increment (&GL(dl_thread_gscope_count))
@@ -63,9 +64,11 @@
   while (0)
 #define THREAD_GSCOPE_WAIT() \
   do 									      \
-    int count;								      \
-    while ((count = GL(dl_thread_gscope_count)))			      \
-      lll_wait (&GL(dl_thread_gscope_count), count, 0);			      \
+    {									      \
+      int count;							      \
+      while ((count = GL(dl_thread_gscope_count)))			      \
+        lll_wait (&GL(dl_thread_gscope_count), count, 0);		      \
+    }									      \
   while (0)
 
 #endif /* !ASSEMBLER */
