@@ -1,5 +1,5 @@
-/* Threshold at which to diagnose ELOOP.  Hurd version.
-   Copyright (C) 2015 Free Software Foundation, Inc.
+/* Helpers for utimes/utimens conversions.
+   Copyright (C) 2015-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -24,7 +24,7 @@
 /* Initializes atime/mtime timespec structures from an array of timeval.  */
 static inline void
 utime_ts_from_tval (const struct timeval tvp[2],
-      struct timespec *atime, struct timespec *mtime)
+                    struct timespec *atime, struct timespec *mtime)
 {
   if (tvp == NULL)
     {
@@ -45,7 +45,7 @@ utime_ts_from_tval (const struct timeval tvp[2],
 /* Initializes atime/mtime time_value_t structures from an array of timeval.  */
 static inline void
 utime_tvalue_from_tval (const struct timeval tvp[2],
-      time_value_t *atime, time_value_t *mtime)
+                        time_value_t *atime, time_value_t *mtime)
 {
   if (tvp == NULL)
     /* Setting the number of microseconds to `-1' tells the
