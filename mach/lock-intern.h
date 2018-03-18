@@ -19,13 +19,6 @@
 #define	_LOCK_INTERN_H
 
 #include <sys/cdefs.h>
-
-/* The type of a spin lock variable. */
-typedef unsigned int __spin_lock_t;
-
-/* Static initializer for spinlocks. */
-#define __SPIN_LOCK_INITIALIZER   LLL_INITIALIZER
-
 #if defined __USE_EXTERN_INLINES && defined _LIBC
 #include <lowlevellock.h>
 #endif
@@ -33,6 +26,12 @@ typedef unsigned int __spin_lock_t;
 #ifndef _EXTERN_INLINE
 #define _EXTERN_INLINE __extern_inline
 #endif
+
+/* The type of a spin lock variable. */
+typedef unsigned int __spin_lock_t;
+
+/* Static initializer for spinlocks. */
+#define __SPIN_LOCK_INITIALIZER   LLL_INITIALIZER
 
 /* Initialize LOCK.  */
 
