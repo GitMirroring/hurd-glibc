@@ -1,3 +1,5 @@
+COMMITED
+
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Subject: [PATCH] hurd: Fix O_DIRECTORY | O_NOFOLLOW
 
