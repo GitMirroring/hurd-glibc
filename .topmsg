@@ -1,5 +1,3 @@
-COMMITED
-
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Subject: [PATCH] Make F_RDLCK/F_WRLCK atomic
 
@@ -12,3 +10,5 @@ Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 * misc/sys/file.h (__LOCK_ATOMIC): New macro.
 * sysdeps/mach/hurd/fcntl.c (__libc_fcntl): Use __LOCK_ATOMIC along LOCK_SH and
 LOCK_EX.
+
+XXX: Adding to misc/sys/file.h is questionable
