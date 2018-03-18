@@ -63,7 +63,7 @@ __spin_lock (__spin_lock_t *__lock)
 #endif
 
 /* Unlock LOCK. */
-void __spin_unlock (__spin_lock_t *__lock);
+extern void __spin_unlock (__spin_lock_t *__lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE void
@@ -74,7 +74,7 @@ __spin_unlock (__spin_lock_t *__lock)
 #endif
 
 /* Try to lock LOCK; return nonzero if we locked it, zero if another has. */
-int __spin_try_lock (__spin_lock_t *__lock);
+extern int __spin_try_lock (__spin_lock_t *__lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE int
@@ -85,7 +85,7 @@ __spin_try_lock (__spin_lock_t *__lock)
 #endif
 
 /* Return nonzero if LOCK is locked. */
-int __spin_lock_locked (__spin_lock_t *__lock);
+extern int __spin_lock_locked (__spin_lock_t *__lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
 _EXTERN_INLINE int
