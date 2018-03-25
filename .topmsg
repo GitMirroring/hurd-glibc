@@ -1,4 +1,4 @@
-Almost finished commiting, remains only the initialization bit.
+COMMITED
 
 From: Samuel Thibault <samuel.thibault@gnu.org>
 Subject: [PATCH] hurd: add TLS support
