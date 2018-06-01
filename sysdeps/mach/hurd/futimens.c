@@ -55,16 +55,18 @@ __futimens (int fd, const struct timespec tsp[2])
         /* Setting the number of microseconds to `-1' tells the
            underlying filesystems to use the current time.  */
         atim.microseconds = mtim.microseconds = -1;
-      else if (tsp[0].tv_nsec == UTIME_OMIT || tsp[1].tv_nsec == UTIME_OMIT)
-        return EOPNOTSUPP;
       else
         {
           if (tsp[0].tv_nsec == UTIME_NOW)
             atim.microseconds = -1;
+          else if (tsp[0].tv_nsec == UTIME_OMIT)
+            atim.microseconds = -2;
           else
             TIMESPEC_TO_TIME_VALUE (&atim, &(tsp[0]));
           if (tsp[1].tv_nsec == UTIME_NOW)
             mtim.microseconds = -1;
+          else if (tsp[1].tv_nsec == UTIME_OMIT)
+            mtim.microseconds = -2;
           else
             TIMESPEC_TO_TIME_VALUE (&mtim, &(tsp[1]));
         }
