@@ -1,3 +1,5 @@
+COMMITED FOR glibc 2.29
+
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Subject: [PATCH] hurd: Fix F_*LK* fcntl with __USE_FILE_OFFSET64
 
