@@ -1501,7 +1501,6 @@ _hurdsig_init (const int *intarray, size_t intarraysize)
     }
   else
     {
-      __cthread_t thread;
       /* When cthreads is being used, we need to make the signal thread a
          proper cthread.  Otherwise it cannot use mutex_lock et al, which
          will be the cthreads versions.  Various of the message port RPC
