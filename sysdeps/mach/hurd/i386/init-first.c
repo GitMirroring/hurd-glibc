@@ -1,5 +1,5 @@
 /* Initialization code run first thing by the ELF startup code.  For i386/Hurd.
-   Copyright (C) 1995-2016 Free Software Foundation, Inc.
+   Copyright (C) 1995-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -33,12 +33,8 @@
 
 extern void __mach_init (void);
 extern void __init_misc (int, char **, char **);
-#ifdef USE_NONOPTION_FLAGS
-extern void __getopt_clean_environment (char **);
-#endif
 extern void __libc_global_ctors (void);
 
-unsigned int __hurd_threadvar_max;
 unsigned long int __hurd_threadvar_stack_offset;
 unsigned long int __hurd_threadvar_stack_mask;
 
@@ -88,11 +84,6 @@ posixland_init (int argc, char **argv, char **envp)
 #endif
   __init_misc (argc, argv, envp);
 
-#ifdef USE_NONOPTION_FLAGS
-  /* This is a hack to make the special getopt in GNU libc working.  */
-  __getopt_clean_environment (envp);
-#endif
-
   /* Initialize ctype data.  */
   __ctype_init ();
 
@@ -113,10 +104,12 @@ init1 (int argc, char *arg0, ...)
     ++envp;
   d = (void *) ++envp;
 
-  /* If we are the bootstrap task started by the kernel,
-     then after the environment pointers there is no Hurd
-     data block; the argument strings start there.  */
+  /* Initialize libpthread if linked in.  */
+  if (__pthread_initialize_minimal != NULL)
+    __pthread_initialize_minimal ();
+
   if ((void *) d == argv[0])
+    /* No Hurd data block to process.  */
     return;
 
 #ifndef SHARED
@@ -171,21 +164,21 @@ init (int *data)
   /* If we are the bootstrap task started by the kernel,
      then after the environment pointers there is no Hurd
      data block; the argument strings start there.  */
-  if ((void *) d == argv[0])
+  if ((void *) d == argv[0] || d->phdr == 0)
     {
       /* With a new enough linker (binutils-2.23 or better),
-	 the magic __ehdr_start symbol will be available and
-	 __libc_start_main will have done this that way already.  */
+         the magic __ehdr_start symbol will be available and
+         __libc_start_main will have done this that way already.  */
       if (_dl_phdr == NULL)
         {
-	  /* We may need to see our own phdrs, e.g. for TLS setup.
-	     Try the usual kludge to find the headers without help from
-	     the exec server.  */
-	  extern const void __executable_start;
-	  const ElfW(Ehdr) *const ehdr = &__executable_start;
-	  _dl_phdr = (const void *) ehdr + ehdr->e_phoff;
-	  _dl_phnum = ehdr->e_phnum;
-	  assert (ehdr->e_phentsize == sizeof (ElfW(Phdr)));
+          /* We may need to see our own phdrs, e.g. for TLS setup.
+             Try the usual kludge to find the headers without help from
+             the exec server.  */
+          extern const void __executable_start;
+          const ElfW(Ehdr) *const ehdr = &__executable_start;
+          _dl_phdr = (const void *) ehdr + ehdr->e_phoff;
+          _dl_phnum = ehdr->e_phnum;
+          assert (ehdr->e_phentsize == sizeof (ElfW(Phdr)));
         }
     }
   else
@@ -195,12 +188,9 @@ init (int *data)
       assert (d->phdrsz % sizeof (ElfW(Phdr)) == 0);
     }
 
-  /* We need to setup TLS before starting the signal thread.  */
-  extern void __pthread_initialize_minimal (void);
-  if (__pthread_initialize_minimal != NULL)
-    __pthread_initialize_minimal ();
+  /* We need to setup TLS before initializing libpthread.  */
+  __libc_setup_tls ();
 #endif
-
 
   /* After possibly switching stacks, call `init1' (above) with the user
      code as the return address, and the argument data immediately above
