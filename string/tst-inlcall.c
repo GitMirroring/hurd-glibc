@@ -1,5 +1,5 @@
 /* Tester for calling inline string functions.
-   Copyright (C) 1998-2013 Free Software Foundation, Inc.
+   Copyright (C) 1998-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -32,7 +32,7 @@
 
 
 int
-main (void)
+do_test (void)
 {
   int status;
   int errors = 0;
@@ -80,3 +80,5 @@ main (void)
     }
   return status;
 }
+
+#include <support/test-driver.c>

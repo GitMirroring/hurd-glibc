@@ -1,7 +1,7 @@
-ifeq ($(subdir),gmon)
-sysdep_routines += _mcount
+ifeq ($(subdir),csu)
+gen-as-const-headers += tcb-offsets.sym
 endif
 
-ifeq ($(subdir),debug)
-CFLAGS-backtrace.c += -funwind-tables
+ifeq ($(subdir),gmon)
+sysdep_routines += _mcount
 endif

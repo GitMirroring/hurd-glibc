@@ -1,4 +1,4 @@
-#! /usr/bin/perl -w
+#!/usr/bin/perl -w
 open F, "cat C-translit.h.in | gcc -E - |" || die "Cannot preprocess input file";
 
 
@@ -52,6 +52,8 @@ while (<F>) {
     push(@tolens, $tolen);
   }
 }
+
+printf "#include <stdint.h>\n";
 
 printf "#define NTRANSLIT %d\n", $#froms + 1;
 

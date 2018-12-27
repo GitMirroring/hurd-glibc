@@ -4,8 +4,8 @@
 #include <stdlib.h>
 
 
-int
-main (void)
+static int
+do_test (void)
 {
   void *h;
   int (*fp) (int);
@@ -37,3 +37,5 @@ main (void)
 
   return result;
 }
+
+#include <support/test-driver.c>

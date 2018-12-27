@@ -3,10 +3,8 @@
 #include <stdlib.h>
 
 #include <link.h>
-#include <tls.h>
 
 
-#define TEST_FUNCTION do_test ()
 static int
 do_test (void)
 {
@@ -166,5 +164,4 @@ do_test (void)
   return result;
 }
 
-
-#include "../test-skeleton.c"
+#include <support/test-driver.c>

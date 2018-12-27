@@ -6,8 +6,8 @@ foo (void)
   return 21;
 }
 
-int
-main (void)
+static int
+do_test (void)
 {
   int val = foo ();
   if (val != 34)
@@ -18,3 +18,5 @@ main (void)
 
   return 0;
 }
+
+#include <support/test-driver.c>

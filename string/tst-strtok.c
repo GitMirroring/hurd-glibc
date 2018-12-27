@@ -3,7 +3,7 @@
 #include <string.h>
 
 int
-main (void)
+do_test (void)
 {
   char buf[1] = { 0 };
   int result = 0;
@@ -21,3 +21,5 @@ main (void)
 
   return result;
 }
+
+#include <support/test-driver.c>

@@ -1,4 +1,4 @@
-/* Copyright (C) 2000-2013 Free Software Foundation, Inc.
+/* Copyright (C) 2000-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
    Contributed by Ulrich Drepper <drepper@cygnus.com>.
 
@@ -22,7 +22,7 @@
 extern unsigned long long int wash (unsigned long long int a);
 
 int
-main (void)
+do_test (void)
 {
   int result = 0;
 
@@ -71,3 +71,5 @@ wash (unsigned long long int a)
      regards the argument to the bswap_*() functions as constant.  */
   return a + 0;
 }
+
+#include <support/test-driver.c>

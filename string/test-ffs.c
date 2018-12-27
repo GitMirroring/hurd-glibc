@@ -1,4 +1,4 @@
-/* Copyright (C) 1994-2013 Free Software Foundation, Inc.
+/* Copyright (C) 1994-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
    Contributed by Joel Sherrill (jsherril@redstone-emh2.army.mil),
      On-Line Applications Research Corporation.
@@ -22,7 +22,7 @@
 #include <string.h>
 
 int
-main (void)
+do_test (void)
 {
   int failures = 0;
   int i;
@@ -61,3 +61,5 @@ main (void)
 
   return failures;
 }
+
+#include <support/test-driver.c>

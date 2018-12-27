@@ -1,5 +1,5 @@
 /* Test program for mtrace.
-   Copyright (C) 2000-2013 Free Software Foundation, Inc.
+   Copyright (C) 2000-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -30,8 +30,8 @@ static void print (const void *node, VISIT value, int level);
 static FILE *fp;
 
 
-int
-main (void)
+static int
+do_test (void)
 {
   void *root = NULL;
   size_t linelen = 0;
@@ -55,20 +55,20 @@ main (void)
       ssize_t n = getline (&line, &linelen, fp);
 
       if (n < 0)
-	break;
+        break;
 
       if (n == 0)
-	continue;
+        continue;
 
       copy = strdup (line);
       if (copy == NULL)
-	abort ();
+        abort ();
 
       p = (char **) tsearch (copy, &root,
-			     (int (*) (const void *, const void *)) strcmp);
+                             (int (*)(const void *, const void *))strcmp);
       if (*p != copy)
-	/* This line wasn't added.  */
-	free (copy);
+        /* This line wasn't added.  */
+        free (copy);
     }
 
   fclose (fp);
@@ -100,3 +100,6 @@ print (const void *node, VISIT value, int level)
   if (value == postorder || value == leaf)
     fprintf (fp, "%3d: %s", ++cnt, *(const char **) node);
 }
+
+#define TEST_FUNCTION do_test ()
+#include "../test-skeleton.c"

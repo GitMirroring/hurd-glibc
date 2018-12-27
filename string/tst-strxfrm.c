@@ -59,7 +59,7 @@ test (const char *locale)
 
 
 int
-main (void)
+do_test (void)
 {
   int result = 0;
 
@@ -69,3 +69,5 @@ main (void)
 
   return result;
 }
+
+#include <support/test-driver.c>
