@@ -19,16 +19,19 @@
 
 #include <fcntl.h>
 #include <sys/socket.h>
-#include <verify.h>
 
 /* Do some compile-time checks for the SOCK_* constants, which we rely on.  */
-verify (SOCK_CLOEXEC == O_CLOEXEC);
-verify ((SOCK_MAX | SOCK_TYPE_MASK) == SOCK_TYPE_MASK);
-verify ((SOCK_CLOEXEC & SOCK_TYPE_MASK) == 0);
-verify ((SOCK_NONBLOCK & SOCK_TYPE_MASK) == 0);
+_Static_assert (SOCK_CLOEXEC == O_CLOEXEC,
+    "SOCK_CLOEXEC is assumed to be the same as O_CLOEXEC");
+_Static_assert (((SOCK_MAX - 1) | SOCK_TYPE_MASK) == SOCK_TYPE_MASK,
+    "SOCK_TYPE_MASK must contain SOCK_MAX - 1");
+_Static_assert ((SOCK_CLOEXEC & SOCK_TYPE_MASK) == 0,
+    "SOCK_TYPE_MASK must not contain SOCK_CLOEXEC");
+_Static_assert ((SOCK_NONBLOCK & SOCK_TYPE_MASK) == 0,
+    "SOCK_TYPE_MASK must not contain SOCK_NONBLOCK");
 
 
-/* Convert from SOCK_* flags to O_* flags */
+/* Convert from SOCK_* flags to O_* flags.  */
 __extern_always_inline
 int
 sock_to_o_flags (int in)
@@ -43,7 +46,7 @@ sock_to_o_flags (int in)
   return out;
 }
 
-/* Convert from O_* flags to SOCK_* flags */
+/* Convert from O_* flags to SOCK_* flags.  */
 __extern_always_inline
 int
 o_to_sock_flags (int in)
