@@ -1,5 +1,5 @@
 /* Helper code for POSIX timer implementation on NPTL.
-   Copyright (C) 2000-2016 Free Software Foundation, Inc.
+   Copyright (C) 2000-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
    Contributed by Kaz Kylheku <kaz@ashi.footprints.net>.
 
@@ -376,7 +376,7 @@ thread_func (void *arg)
 
 	  /* This assumes that the elements of the list of one thread
 	     are all for the same clock.  */
-	  clock_gettime (timer->clock, &now);
+	  __clock_gettime (timer->clock, &now);
 
 	  while (1)
 	    {
@@ -463,9 +463,13 @@ int
 __timer_thread_start (struct thread_node *thread)
 {
   int retval = 1;
+  sigset_t set, oset;
 
   assert (!thread->exists);
   thread->exists = 1;
+
+  sigfillset (&set);
+  pthread_sigmask (SIG_SETMASK, &set, &oset);
 
   if (pthread_create (&thread->id, &thread->attr,
 		      (void *(*) (void *)) thread_func, thread) != 0)
@@ -473,6 +477,8 @@ __timer_thread_start (struct thread_node *thread)
       thread->exists = 0;
       retval = -1;
     }
+
+  pthread_sigmask (SIG_SETMASK, &oset, NULL);
 
   return retval;
 }
@@ -483,6 +489,7 @@ __timer_thread_wakeup (struct thread_node *thread)
 {
   pthread_cond_broadcast (&thread->cond);
 }
+
 
 
 /* Search the list of active threads and find one which has matching
