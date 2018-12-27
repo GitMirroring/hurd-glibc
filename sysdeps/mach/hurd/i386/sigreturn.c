@@ -1,4 +1,4 @@
-/* Copyright (C) 1991-2016 Free Software Foundation, Inc.
+/* Copyright (C) 1991-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -97,7 +97,13 @@ __sigreturn (struct sigcontext *scp)
     }
 
   if (scp->sc_onstack)
-    ss->sigaltstack.ss_flags &= ~SS_ONSTACK;
+    {
+      ss->sigaltstack.ss_flags &= ~SS_ONSTACK;
+      /* XXX cannot unlock until off sigstack */
+      abort ();
+    }
+  else
+    __spin_unlock (&ss->lock);
 
   /* Destroy the MiG reply port used by the signal handler, and restore the
      reply port in use by the thread when interrupted.  */
