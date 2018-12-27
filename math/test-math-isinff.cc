@@ -1,5 +1,5 @@
 /* Test for bug 19439.
-   Copyright (C) 2016 Free Software Foundation, Inc.
+   Copyright (C) 2016-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
    Contributed by Marek Polacek <polacek@redhat.com>, 2012.
 
@@ -35,7 +35,8 @@ do_test (void)
       || isnanf (2.0f)
       || !isnanf (NAN)
       || isnanl (2.0L)
-      || !isnanl (NAN))
+      || !isnanl (NAN)
+      )
     {
       printf ("FAIL: Failed to call is* functions.\n");
       exit (1);
