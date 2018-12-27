@@ -1,5 +1,5 @@
 /* libc-internal interface for mutex locks.  Mach cthreads version.
-   Copyright (C) 1996-2016 Free Software Foundation, Inc.
+   Copyright (C) 1996-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -24,7 +24,7 @@
 #include <tls.h>
 #include <lowlevellock.h>
 
-/* The locking here is very inexpensive, even for inlining. */
+/* The locking here is very inexpensive, even for inlining.  */
 #define _IO_lock_inexpensive   1
 
 typedef unsigned int __libc_lock_t;
@@ -39,7 +39,7 @@ typedef __libc_lock_recursive_t __rtld_lock_recursive_t;
 
 extern char __libc_lock_self0[0];
 #define __libc_lock_owner_self()   \
-  (__LIBC_NO_TLS() ? (void *)&__libc_lock_self0 : THREAD_SELF)
+  (__LIBC_NO_TLS () ? (void *)&__libc_lock_self0 : THREAD_SELF)
 
 #else
 typedef struct __libc_lock_opaque__ __libc_lock_t;
@@ -150,15 +150,15 @@ typedef struct __libc_lock_recursive_opaque__ __libc_lock_recursive_t;
   __libc_lock_unlock_recursive (NAME)
 
 /* XXX for now */
-#define __libc_rwlock_define		__libc_lock_define_recursive
-#define __libc_rwlock_define_initialized __libc_lock_define_initialized_recursive
-#define __libc_rwlock_init		__libc_lock_init_recursive
-#define __libc_rwlock_fini		__libc_lock_fini_recursive
-#define __libc_rwlock_rdlock		__libc_lock_lock_recursive
-#define __libc_rwlock_wrlock		__libc_lock_lock_recursive
-#define __libc_rwlock_tryrdlock		__libc_lock_trylock_recursive
-#define __libc_rwlock_trywrlock		__libc_lock_trylock_recursive
-#define __libc_rwlock_unlock		__libc_lock_unlock_recursive
+#define __libc_rwlock_define		__libc_lock_define
+#define __libc_rwlock_define_initialized __libc_lock_define_initialized
+#define __libc_rwlock_init		__libc_lock_init
+#define __libc_rwlock_fini		__libc_lock_fini
+#define __libc_rwlock_rdlock		__libc_lock_lock
+#define __libc_rwlock_wrlock		__libc_lock_lock
+#define __libc_rwlock_tryrdlock		__libc_lock_trylock
+#define __libc_rwlock_trywrlock		__libc_lock_trylock
+#define __libc_rwlock_unlock		__libc_lock_unlock
 
 struct __libc_cleanup_frame
 {
@@ -182,7 +182,7 @@ __libc_cleanup_fct (struct __libc_cleanup_frame *framep)
         __attribute__ ((__cleanup__ (__libc_cleanup_fct))) =   \
         { .__fct = (FCT), .__argp = (ARG), .__doit = (DOIT) };
 
-/* This one closes the brace above. */
+/* This one closes the brace above.  */
 #define __libc_cleanup_region_end(DOIT)   \
       __cleanup.__doit = (DOIT);   \
     }   \
@@ -193,7 +193,7 @@ __libc_cleanup_fct (struct __libc_cleanup_frame *framep)
 #define __libc_cleanup_push(fct, arg) __libc_cleanup_region_start (1, fct, arg)
 #define __libc_cleanup_pop(execute) __libc_cleanup_region_end (execute)
 
-/* Use mutexes as once control variables. */
+/* Use mutexes as once control variables.  */
 
 struct __libc_once
   {

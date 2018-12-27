@@ -1,4 +1,4 @@
-/* Copyright (C) 1997-2016 Free Software Foundation, Inc.
+/* Copyright (C) 1997-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -20,6 +20,8 @@
 #include <stdlib.h>
 #include <cthreads.h>
 
+/* This serves as stub "self" pointer for libc locks when TLS is not initialized
+   yet.  */
 char __libc_lock_self0[0];
 
 /* Placeholder for key creation routine from Hurd cthreads library.  */
