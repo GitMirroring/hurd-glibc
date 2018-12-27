@@ -22,7 +22,6 @@
 
 #include <atomic.h>
 #include <libc-lock.h>
-#include <mach/lock-intern.h>
 
 /* madvise is a stub on Hurd, so don't bother calling it.  */
 
