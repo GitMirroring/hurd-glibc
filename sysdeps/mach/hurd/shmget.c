@@ -78,11 +78,10 @@ static error_t
 get_exclusive (int shmflags, size_t size, key_t *r_key, int *r_fd)
 {
   error_t err;
-  file_t dir;
-  file_t file;
+  file_t dir = MACH_PORT_NULL;
+  file_t file = MACH_PORT_NULL;
   char filename[SHM_NAMEMAX];
   key_t key = *r_key;
-  bool is_private;
 
   /* Create the shared memory segment.  */
   err = create_shm_file (size, shmflags, &dir, &file);
@@ -91,7 +90,6 @@ get_exclusive (int shmflags, size_t size, key_t *r_key, int *r_fd)
 
   if (key == IPC_PRIVATE)
     {
-      is_private = true;
       key = SHM_PRIV_KEY_START;
 
       /* Try to link the shared memory segment into the filesystem
