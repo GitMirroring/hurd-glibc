@@ -1,4 +1,4 @@
-/* Copyright (C) 1994-2016 Free Software Foundation, Inc.
+/* Copyright (C) 1994-2018 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
 
    The GNU C Library is free software; you can redistribute it and/or
@@ -20,17 +20,17 @@
 
 #include <sys/cdefs.h>
 #if defined __USE_EXTERN_INLINES && defined _LIBC
-#include <lowlevellock.h>
+# include <lowlevellock.h>
 #endif
 
 #ifndef _EXTERN_INLINE
 #define _EXTERN_INLINE __extern_inline
 #endif
 
-/* The type of a spin lock variable. */
+/* The type of a spin lock variable.  */
 typedef unsigned int __spin_lock_t;
 
-/* Static initializer for spinlocks. */
+/* Static initializer for spinlocks.  */
 #define __SPIN_LOCK_INITIALIZER   LLL_INITIALIZER
 
 /* Initialize LOCK.  */
@@ -61,7 +61,7 @@ __spin_lock (__spin_lock_t *__lock)
 }
 #endif
 
-/* Unlock LOCK. */
+/* Unlock LOCK.  */
 extern void __spin_unlock (__spin_lock_t *__lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
@@ -72,7 +72,7 @@ __spin_unlock (__spin_lock_t *__lock)
 }
 #endif
 
-/* Try to lock LOCK; return nonzero if we locked it, zero if another has. */
+/* Try to lock LOCK; return nonzero if we locked it, zero if another has.  */
 extern int __spin_try_lock (__spin_lock_t *__lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
@@ -83,7 +83,7 @@ __spin_try_lock (__spin_lock_t *__lock)
 }
 #endif
 
-/* Return nonzero if LOCK is locked. */
+/* Return nonzero if LOCK is locked.  */
 extern int __spin_lock_locked (__spin_lock_t *__lock);
 
 #if defined __USE_EXTERN_INLINES && defined _LIBC
@@ -94,7 +94,7 @@ __spin_lock_locked (__spin_lock_t *__lock)
 }
 #endif
 
-/* Name space-clean internal interface to mutex locks. */
+/* Name space-clean internal interface to mutex locks.  */
 
 /* Initialize the newly allocated mutex lock LOCK for further use.  */
 extern void __mutex_init (void *__lock);
