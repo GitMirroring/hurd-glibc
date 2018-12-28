@@ -332,7 +332,7 @@ __hurd_file_name_lookup_retry (error_t (*use_init_port)
 		{
 		  char *p, buf[1024];  /* XXX */
 		  size_t len;
-		  buf[1023] = '\0';
+		  buf[sizeof buf - 1] = '\0';
 		  p = _itoa (__getpid (), &buf[sizeof buf], 10, 0);
 		  len = &buf[sizeof buf] - p;
 		  memcpy (buf, p, len);
