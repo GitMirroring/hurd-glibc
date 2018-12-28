@@ -1,3 +1,5 @@
+COMMITED
+
 From: Justus Winter <4winter@informatik.uni-hamburg.de>
 Subject: [PATCH] hurd: Handle `pid' magical lookup retry
 
