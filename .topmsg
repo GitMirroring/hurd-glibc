@@ -12,3 +12,5 @@ Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 LOCK_EX.
 
 XXX: Adding to misc/sys/file.h is questionable
+
+TODO: drop this on upgrading to glibc 2.31 which has proper locking support.
