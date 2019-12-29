@@ -1,3 +1,5 @@
+commited for glibc 2.31
+
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Subject: [PATCH] Set version for global signal disposition functions
 
